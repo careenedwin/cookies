@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Component</title>
+    
+    <!-- Google Fonts for a nice look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Basic Page Styling (Just for the demo) --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .content h1 {
+            margin-top: 50px;
+            color: #1a1a1a;
+        }
+
+        .content p {
+            color: #666;
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+
+        /* --- COOKIE POPUP STYLES (The core of this project) --- */
+        .cookie-popup {
+            /* Positioning: Fixed to the bottom left */
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            max-width: 400px;
+            
+            /* Design */
+            background-color: #ffffff;
+            color: #333333;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            
+            /* Animation: Start hidden below the screen */
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+        }
+
+        /* This class is added by JS to slide it up */
+        .cookie-popup.show {
+            transform: translateY(0);
+        }
+
+        .cookie-popup h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .cookie-popup p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .cookie-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        /* Primary Button */
+        .cookie-btn.accept {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .cookie-btn.accept:hover {
+            background-color: #333333;
+        }
+
+        /* Secondary Button */
+        .cookie-btn.decline {
+            background-color: #f0f0f0;
+            color: #333333;
+        }
+
+        .cookie-btn.decline:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .cookie-popup {
+                bottom: 0;
+                left: 0;
+                right: 0;
+                max-width: 100%;
+                border-radius: 12px 12px 0 0; /* Flat bottom on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="content">
+        <h1>Welcome to My Website</h1>
+        <p>This is a demonstration of a Cookie Consent popup. It will appear after a short delay. Once you click "Accept" or "Decline", the popup will disappear and remember your choice.</p>
+        <p>To test the memory feature, accept the cookies, then refresh this page. The popup should not appear again!</p>
+    </div>
+
+    <!-- THE COOKIE POPUP HTML                      -->
+  
+    <div id="cookie-popup" class="cookie-popup" aria-live="polite">
+        <h3>🍪 We value your privacy</h3>
+        <p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept", you consent to our use of cookies.</p>
+        
+        <div class="cookie-buttons">
+            <button id="decline-btn" class="cookie-btn decline">Decline</button>
+            <button id="accept-btn" class="cookie-btn accept">Accept All</button>
+        </div>
+    </div>
+
+   
+    <script>
+        // 1. Get references to the HTML elements
+        const cookiePopup = document.getElementById('cookie-popup');
+        const acceptBtn = document.getElementById('accept-btn');
+        const declineBtn = document.getElementById('decline-btn');
+
+        // 2. Check if the user has already made a choice
+        // localStorage stores data in key-value pairs as strings
+        const userChoice = localStorage.getItem('cookieConsent');
+
+        // 3. If no choice is found, show the popup after 1 second
+        if (!userChoice) {
+            setTimeout(() => {
+                cookiePopup.classList.add('show');
+            }, 1000); // 1000 milliseconds = 1 second delay
+        }
+
+        // 4. Handle the "Accept" button click
+        acceptBtn.addEventListener('click', () => {
+            // Save the choice to localStorage
+            localStorage.setItem('cookieConsent', 'accepted');
+            
+            // Hide the popup by removing the 'show' class
+            cookiePopup.classList.remove('show');
+        });
+
+        // 5. Handle the "Decline" button click
+        declineBtn.addEventListener('click', () => {
+            // Save the choice to localStorage
+            localStorage.setItem('cookieConsent', 'declined');
+            
+            // Hide the popup
+            cookiePopup.classList.remove('show');
+        });
+
+        // --- OPTIONAL: How to reset the popup for testing ---
+        // If you want to see the popup again to test it, open your browser 
+        // developer tools (F12), go to the "Application" tab, find "Local Storage" 
+        // on the left, and delete the 'cookieConsent' key.
+        // Or, just run this command in the browser console: localStorage.removeItem('cookieConsent');
+    </script>
+
+</body>
+</html>
